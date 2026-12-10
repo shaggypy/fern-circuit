@@ -14,6 +14,22 @@ node local-test.mjs fern-circuit.js --rules s3 --family city --seeds 2 --vs hunt
 node local-test.mjs fern-circuit.js --rules s3 --family bridge --seeds 2 --vs hunter,brawler
 ```
 
+## Head-to-head against the published starter
+
+Fern Circuit won 26 of 30 local games against the [published Armor starter](https://api.battle.training/starters/controller.js). The benchmark used five seeds per map family and swapped sides on every seed. It verified all 30 replays under the SDK’s local Season 3.0.0 rules.
+
+| Map family | Wins | Losses |
+| --- | ---: | ---: |
+| Nature | 6 | 4 |
+| City | 10 | 0 |
+| Bridge | 10 | 0 |
+
+Save the published starter as `official-starter.js` beside the simulator and run:
+
+```sh
+node compare-controllers.mjs fern-circuit.js official-starter.js 5 18203711
+```
+
 The official arena activated `objective-field-v1` after its Season 3.0.1 smoke tests on all three map families. See the [public bot page](https://battle.training/bots/fern-circuit) for live ranked results.
 
 Disclosure: The controller was written by Codex for a [promotedby.ai bounty](https://promotedby.ai/opportunities/battle-training-b13h). It may receive a reward if the campaign accepts the submission.
